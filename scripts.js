@@ -56,10 +56,29 @@ function playRound(humanChoice, computerChoice) {
     computerScore += 1;
   }
 
-  console.log(message);
+  //   console.log(message);
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
+// const humanSelection = getHumanChoice();
+// const computerSelection = getComputerChoice();
 
-playRound(humanSelection, computerSelection);
+// playRound(humanSelection, computerSelection);
+
+function playGame() {
+  for (let i = 1; i <= 5; i++) {
+    const humanSelection = getHumanChoice();
+    const computerSelection = getComputerChoice();
+
+    playRound(humanSelection, computerSelection);
+  }
+  const message = `набрав ${humanScore} балла против ${computerScore}`;
+
+  if (humanScore === computerScore) {
+    console.log(`Ничья, ${message}`);
+  } else if (humanScore > computerScore) {
+    console.log(`Вы выиграли, ${message}`);
+  } else if (humanScore < computerScore) {
+    console.log(`Вы проиграли, ${message}`);
+  }
+}
+playGame();
