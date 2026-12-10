@@ -14,3 +14,9 @@ function getComputerChoice() {
 }
 
 console.log(getComputerChoice());
+
+function getHumanChoice() {
+  const answer = prompt("Введите значение: камень или ножницы или бумага");
+  console.log(answer);
+}
+getHumanChoice();
