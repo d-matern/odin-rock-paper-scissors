@@ -1,16 +1,19 @@
 let humanScore = 0;
 let computerScore = 0;
 
+const buttons = document.querySelectorAll("button");
+const result = document.querySelector("#result");
+
 function getComputerChoice() {
   let result = "";
   const randomNumber = Math.round(Math.random() * 3);
 
   if (randomNumber === 1) {
-    result = "камень";
+    result = "rock";
   } else if (randomNumber === 2) {
-    result = "ножницы";
+    result = "scissors";
   } else {
-    result = "бумага";
+    result = "paper";
   }
 
   return result;
@@ -19,7 +22,7 @@ function getComputerChoice() {
 // console.log(getComputerChoice());
 
 function getHumanChoice() {
-  const answer = prompt("Введите значение: камень или ножницы или бумага");
+  const answer = prompt("Введите значение: rock или scissors или paper");
   //   console.log(answer);
   return answer;
 }
@@ -31,32 +34,33 @@ function playRound(humanChoice, computerChoice) {
   console.log({ humanChoiceLower, computerChoice });
 
   if (
-    (humanChoiceLower === "камень" && computerChoice === "камень") ||
-    (humanChoiceLower === "ножницы" && computerChoice === "ножницы") ||
-    (humanChoiceLower === "бумага" && computerChoice === "бумага")
+    (humanChoiceLower === "rock" && computerChoice === "rock") ||
+    (humanChoiceLower === "scissors" && computerChoice === "scissors") ||
+    (humanChoiceLower === "paper" && computerChoice === "paper")
   ) {
     message = "Ничья";
-  } else if (humanChoiceLower === "ножницы" && computerChoice === "камень") {
+  } else if (humanChoiceLower === "scissors" && computerChoice === "rock") {
     message = "Вы проиграли! Камень победил ножницы";
     computerScore += 1;
-  } else if (humanChoiceLower === "камень" && computerChoice === "ножницы") {
+  } else if (humanChoiceLower === "rock" && computerChoice === "scissors") {
     message = "Вы выиграли! Камень победил ножницы";
     humanScore += 1;
-  } else if (humanChoiceLower === "бумага" && computerChoice === "камень") {
+  } else if (humanChoiceLower === "paper" && computerChoice === "rock") {
     message = "Вы выиграли! Бумага победила камень";
     humanScore += 1;
-  } else if (humanChoiceLower === "камень" && computerChoice === "бумага") {
+  } else if (humanChoiceLower === "rock" && computerChoice === "paper") {
     message = "Вы проиграли! Бумага победила камень";
     computerScore += 1;
-  } else if (humanChoiceLower === "ножницы" && computerChoice === "бумага") {
+  } else if (humanChoiceLower === "scissors" && computerChoice === "paper") {
     message = "Вы выиграли! Ножницы победили бумагу";
     humanScore += 1;
-  } else if (humanChoiceLower === "бумага" && computerChoice === "ножницы") {
+  } else if (humanChoiceLower === "paper" && computerChoice === "scissors") {
     message = "Вы проиграли! Ножницы победили бумагу";
     computerScore += 1;
   }
 
   //   console.log(message);
+  result.textContent = message;
 }
 
 // const humanSelection = getHumanChoice();
@@ -81,4 +85,25 @@ function playGame() {
     console.log(`Вы проиграли, ${message}`);
   }
 }
-playGame();
+// playGame();
+
+buttons.forEach((btn) =>
+  btn.addEventListener("click", (e) => {
+    const computerSelection = getComputerChoice();
+    console.log(e.target.getAttribute("id"));
+    playRound(e.target.getAttribute("id"), computerSelection);
+
+    if (humanScore === 5 || computerScore === 5) {
+      const msg = `набрав ${humanScore} балла против ${computerScore}`;
+
+      buttons.forEach((btn) => btn.setAttribute("disabled", "true"));
+
+      if (humanScore > computerScore) {
+        result.textContent = `Вы выиграли, ${msg}`;
+      } else if (humanScore < computerScore) {
+        result.textContent = `Вы проиграли, ${msg}`;
+      }
+      return;
+    }
+  }),
+);
